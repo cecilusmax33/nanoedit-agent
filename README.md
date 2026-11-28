@@ -81,6 +81,47 @@ server/                  # Express proxy server + public interceptors
 Dockerfile               # two-stage build: frontend + server image
 ```
 
+## Visual overview
+
+### Project layout
+
+```mermaid
+flowchart TD
+    U["User - browser"] --> UI["Vite and React chat UI"]
+    UI --> UP["Image upload"]
+    UI --> CHAT["Plain-language edit instructions"]
+    UI --> PROXY["Node proxy server - server/"]
+    PROXY --> GEM["Gemini 2.5 Flash Image - Nano Banana"]
+    GEM --> RESULT["Edited image returned to chat"]
+    RESULT --> UI
+    DOCKER["Dockerfile - Cloud Run deployment"] -.-> PROXY
+```
+
+### Mindmap
+
+```mermaid
+mindmap
+  root((NanoEdit Agent))
+    Core idea
+      Edit images in plain language
+      Chat-style workflow
+    Model
+      Gemini 2.5 Flash Image
+      Nano Banana
+    Pieces
+      React frontend
+      Node proxy server
+      GEMINI_API_KEY via env
+    Deploy
+      Dockerfile
+      Google Cloud Run
+```
+
+### Screenshots and artwork
+
+No UI screenshots are stored in this repository yet. The project logo above is the brand artwork in use. Capture list for a future gallery: the upload screen, an edit conversation, and a before/after result - screenshots are binary files, so they are added by direct upload to a `docs/screenshots/` folder.
+
+
 ## Notes
 
 - Never commit `.env.local` or a real API key — it is excluded via `.gitignore`. Use `.env.example` as the template and a secrets manager in production.
